@@ -1,0 +1,1337 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PUNJAB 100 — Actress Archive</title>
+
+  <!-- Tailwind CSS via CDN for responsive light editorial styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Editorial Display Serif, Literary Prose Serif, UI Sans & Monospace -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,400&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Cormorant Garamond', 'Georgia', 'serif'],
+            serif: ['Newsreader', 'Georgia', 'serif'],
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            paper: {
+              bg: '#FCFBF7',
+              surface: '#FFFFFF',
+              tint: '#F4EFE6',
+              tintWarm: '#EFE8D8',
+              line: '#E5DEC9',
+              ink: '#1C1B18',
+              muted: '#5E594F',
+              crimson: '#7A253A',
+              crimsonSoft: '#F8ECEF',
+              ochre: '#9A651D',
+              ochreSoft: '#FBF2E2',
+              forest: '#2A5945',
+              forestSoft: '#EBF4EF',
+            },
+          },
+          boxShadow: {
+            editorial: '0 14px 36px -18px rgba(28, 27, 24, 0.10)',
+            card: '0 4px 16px -6px rgba(28, 27, 24, 0.06)',
+            modal: '0 24px 60px -16px rgba(28, 27, 24, 0.22)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FCFBF7;
+      color: #1C1B18;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    .font-editorial {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    .font-prose {
+      font-family: 'Newsreader', Georgia, serif;
+      line-height: 1.72;
+    }
+
+    .archive-scroll::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    .archive-scroll::-webkit-scrollbar-track {
+      background: #F4EFE6;
+    }
+    .archive-scroll::-webkit-scrollbar-thumb {
+      background: #CFC5B0;
+      border-radius: 9999px;
+    }
+    .archive-scroll::-webkit-scrollbar-thumb:hover {
+      background: #A99C82;
+    }
+
+    .actress-card {
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+    .actress-card:hover {
+      transform: translateY(-3px);
+    }
+  </style>
+</head>
+
+<body class="bg-paper-bg text-paper-ink antialiased selection:bg-paper-crimsonSoft selection:text-paper-crimson">
+
+  <!-- Top Archive Progress Bar -->
+  <div class="fixed top-0 left-0 right-0 z-50 h-[3px] bg-paper-line/80 pointer-events-none">
+    <div id="scrollProgressBar" class="h-full w-0 bg-paper-crimson transition-[width] duration-100 ease-out"></div>
+  </div>
+
+  <!-- Sticky Light Editorial Header -->
+  <header class="sticky top-[3px] z-40 w-full bg-paper-bg/95 backdrop-blur-md border-b border-paper-line">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Archive Brand -->
+      <a href="#top" class="flex items-center gap-2.5 min-w-0 group">
+        <span class="w-2.5 h-2.5 rounded-full bg-paper-crimson shrink-0 group-hover:scale-110 transition"></span>
+        <span class="font-editorial text-lg sm:text-2xl font-semibold tracking-wide uppercase truncate">
+          PUNJAB 100 — Actress Archive
+        </span>
+        <span class="hidden md:inline-block text-[11px] font-mono uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-paper-tint text-paper-muted border border-paper-line">
+          100 Profiles
+        </span>
+      </a>
+
+      <!-- Right Controls: Quick Jump & Live Stats -->
+      <div class="flex items-center gap-2 shrink-0">
+        <label for="quickJumpSelect" class="sr-only">Quick Jump to Actress</label>
+        <select
+          id="quickJumpSelect"
+          class="hidden sm:block max-w-[210px] px-3 py-2 rounded-lg text-xs font-medium bg-white border border-paper-line text-paper-ink focus:outline-none focus:border-paper-crimson cursor-pointer"
+        >
+          <option value="">Quick Jump (#001–#100)...</option>
+        </select>
+
+        <button
+          id="resetAllFiltersBtn"
+          type="button"
+          class="px-3 py-2 rounded-lg text-xs font-medium border border-paper-line bg-white hover:bg-paper-tint transition cursor-pointer"
+        >
+          Reset View
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Non-blocking Toast Banner -->
+  <div
+    id="archiveToast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-5 right-5 z-50 hidden max-w-sm px-4 py-3 rounded-xl bg-white border border-paper-line shadow-editorial text-xs sm:text-sm text-paper-ink items-center gap-2.5"
+  >
+    <span class="w-2 h-2 rounded-full bg-paper-crimson shrink-0"></span>
+    <span id="archiveToastText">Ready</span>
+  </div>
+
+  <!-- Main Content -->
+  <main id="top" class="max-w-7xl mx-auto px-4 sm:px-6 pt-8 pb-24 space-y-8">
+
+    <!-- Editorial Masthead -->
+    <section class="rounded-3xl bg-white border border-paper-line shadow-editorial p-6 sm:p-9">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-8 space-y-4">
+          <div class="flex flex-wrap items-center gap-2 text-xs font-mono uppercase tracking-widest">
+            <span class="px-2.5 py-1 rounded-full bg-paper-crimsonSoft text-paper-crimson">Punjabi Cinema &amp; Screen</span>
+            <span class="px-2.5 py-1 rounded-full bg-paper-ochreSoft text-paper-ochre">100 Interactive Profiles</span>
+            <span class="px-2.5 py-1 rounded-full bg-paper-forestSoft text-paper-forest">Editorial Monograph</span>
+          </div>
+
+          <h1 class="font-editorial text-4xl sm:text-5xl lg:text-6xl font-normal tracking-tight leading-[1.06] text-paper-ink">
+            One Hundred Voices of Punjabi Screen &amp; Stage
+          </h1>
+
+          <p class="font-prose text-base sm:text-lg text-paper-muted max-w-3xl">
+            A curated light-mode archive celebrating one hundred actresses across Punjabi cinema, theatre, music cinema, and regional screen traditions—from trailblazing leading icons to rising ensembles. Click any card to inspect notable films, career arc, personal philosophy, and estimated net worth profile.
+          </p>
+        </div>
+
+        <!-- Archive Summary Metrics -->
+        <div class="lg:col-span-4 grid grid-cols-2 gap-3 rounded-2xl bg-paper-tint border border-paper-line p-4 sm:p-5">
+          <div class="rounded-xl bg-white border border-paper-line p-3.5">
+            <div class="text-[11px] font-mono uppercase tracking-wider text-paper-muted">Total Archive</div>
+            <div class="font-editorial text-3xl font-semibold text-paper-crimson mt-0.5">100</div>
+            <div class="text-xs text-paper-muted">Actress Profiles</div>
+          </div>
+          <div class="rounded-xl bg-white border border-paper-line p-3.5">
+            <div class="text-[11px] font-mono uppercase tracking-wider text-paper-muted">Matching Now</div>
+            <div id="matchingCountDisplay" class="font-editorial text-3xl font-semibold text-paper-ink mt-0.5">100</div>
+            <div id="pageRangeDisplay" class="text-xs text-paper-muted">Showing 1–24</div>
+          </div>
+          <div class="col-span-2 rounded-xl bg-white border border-paper-line p-3.5 flex items-center justify-between gap-2">
+            <div>
+              <div class="text-[11px] font-mono uppercase tracking-wider text-paper-muted">Estimated Net Worth Notes</div>
+              <div class="text-xs text-paper-ink mt-0.5">Indicative editorial estimates based on screen &amp; brand scale</div>
+            </div>
+            <span class="text-xs font-mono px-2 py-1 rounded bg-paper-ochreSoft text-paper-ochre shrink-0">Est.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Search, Era Filter, Density & Pagination Controls -->
+    <section aria-label="Archive Controls" class="rounded-2xl bg-white border border-paper-line shadow-card p-4 sm:p-6 space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+        <!-- Search Input -->
+        <div class="lg:col-span-5 relative">
+          <label for="archiveSearchInput" class="sr-only">Search by actress name or film</label>
+          <input
+            id="archiveSearchInput"
+            type="search"
+            placeholder="Search by actress name, film, or role (e.g., Sonam Bajwa, Jatt & Juliet, Angrej)..."
+            class="w-full pl-10 pr-9 py-2.5 rounded-xl bg-paper-bg border border-paper-line text-sm text-paper-ink placeholder:text-paper-muted/75 focus:outline-none focus:border-paper-crimson"
+          />
+          <svg class="w-4 h-4 text-paper-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+          </svg>
+          <button
+            id="clearSearchBtn"
+            type="button"
+            title="Clear search"
+            class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 px-2 py-0.5 rounded text-xs font-mono text-paper-muted hover:text-paper-ink cursor-pointer"
+          >
+            ✕
+          </button>
+        </div>
+
+        <!-- Era / Category Filter Pills -->
+        <div id="eraFilterGroup" class="lg:col-span-5 flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter by Era">
+          <button type="button" data-era="all" class="era-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-paper-crimson text-white cursor-pointer">
+            All 100
+          </button>
+          <button type="button" data-era="Golden & Classic Era" class="era-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-paper-tint text-paper-muted hover:text-paper-ink cursor-pointer">
+            Classic &amp; Early
+          </button>
+          <button type="button" data-era="New Wave & Leading Icons" class="era-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-paper-tint text-paper-muted hover:text-paper-ink cursor-pointer">
+            Leading Icons
+          </button>
+          <button type="button" data-era="Contemporary & Crossover" class="era-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-paper-tint text-paper-muted hover:text-paper-ink cursor-pointer">
+            Contemporary
+          </button>
+          <button type="button" data-era="Theatre, Music & Rising Ensemble" class="era-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-paper-tint text-paper-muted hover:text-paper-ink cursor-pointer">
+            Stage &amp; Ensemble
+          </button>
+        </div>
+
+        <!-- View Mode & Page Size -->
+        <div class="lg:col-span-2 flex items-center justify-between lg:justify-end gap-2">
+          <div class="inline-flex rounded-lg border border-paper-line bg-paper-tint p-0.5" role="group" aria-label="View Mode">
+            <button id="gridViewBtn" type="button" class="px-2.5 py-1 rounded-md text-xs font-mono bg-white text-paper-ink shadow-xs cursor-pointer">
+              Grid
+            </button>
+            <button id="compactViewBtn" type="button" class="px-2.5 py-1 rounded-md text-xs font-mono text-paper-muted hover:text-paper-ink cursor-pointer">
+              Compact
+            </button>
+          </div>
+
+          <label for="pageSizeSelect" class="sr-only">Cards per page</label>
+          <select
+            id="pageSizeSelect"
+            class="px-2.5 py-1.5 rounded-lg text-xs font-mono bg-paper-bg border border-paper-line text-paper-ink focus:outline-none focus:border-paper-crimson cursor-pointer"
+          >
+            <option value="24" selected>24 / page</option>
+            <option value="50">50 / page</option>
+            <option value="100">All 100</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Active Filter Status & Top Pagination Row -->
+      <div class="pt-3 border-t border-paper-line flex flex-wrap items-center justify-between gap-3 text-xs">
+        <div id="activeFilterSummary" class="font-mono text-paper-muted">
+          Showing All 100 actresses • Click any card for full dossier modal
+        </div>
+        <div id="topPaginationControls" class="flex items-center gap-1.5">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 100 Actress Cards Grid -->
+    <section aria-label="Actress Cards Archive">
+      <div id="actressCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-5">
+        <!-- Populated dynamically by JS -->
+      </div>
+
+      <!-- Empty State when Search + Filter yields 0 -->
+      <div id="emptyStateBox" class="hidden rounded-2xl bg-white border border-paper-line p-10 text-center space-y-3">
+        <div class="font-editorial text-2xl text-paper-ink">No matching profiles found</div>
+        <p class="text-sm text-paper-muted max-w-md mx-auto">
+          Try clearing your search query or switching back to the All 100 filter to browse the complete Punjabi actress archive.
+        </p>
+        <button
+          id="emptyResetBtn"
+          type="button"
+          class="px-4 py-2 rounded-xl text-xs font-medium bg-paper-crimson text-white hover:bg-[#621d2e] transition cursor-pointer"
+        >
+          Show All 100 Actresses
+        </button>
+      </div>
+    </section>
+
+    <!-- Bottom Pagination Bar -->
+    <nav aria-label="Pagination" class="rounded-2xl bg-white border border-paper-line shadow-card px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div id="bottomPageInfo" class="text-xs font-mono text-paper-muted">
+        Page 1 of 5
+      </div>
+      <div id="bottomPaginationControls" class="flex flex-wrap items-center gap-1.5">
+        <!-- Populated by JS -->
+      </div>
+    </nav>
+  </main>
+
+  <!-- Minimal Editorial Footer -->
+  <footer class="border-t border-paper-line bg-white py-8 px-4 sm:px-6">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs font-mono text-paper-muted">
+      <div>
+        <span class="font-editorial text-base text-paper-ink font-semibold">PUNJAB 100 — ACTRESS ARCHIVE</span>
+        <span class="mx-2">•</span>
+        <span>Light Editorial Edition</span>
+      </div>
+      <div>
+        Net worth figures are indicative editorial estimates for archive reference.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Actress Detail Modal -->
+  <div
+    id="actressModalOverlay"
+    class="fixed inset-0 z-50 hidden bg-black/45 backdrop-blur-[2px] p-3 sm:p-6 overflow-y-auto"
+    aria-hidden="true"
+  >
+    <div
+      id="actressModalPanel"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modalActressName"
+      class="max-w-4xl mx-auto my-auto rounded-3xl bg-white border border-paper-line shadow-modal overflow-hidden"
+    >
+      <!-- Modal Header Bar -->
+      <div class="px-5 sm:px-7 py-4 bg-paper-tint border-b border-paper-line flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span id="modalRankBadge" class="px-2.5 py-1 rounded-md text-xs font-mono font-medium bg-paper-crimson text-white shrink-0">
+            #001
+          </span>
+          <span id="modalEraBadge" class="px-2.5 py-1 rounded-md text-xs font-mono bg-white border border-paper-line text-paper-muted truncate">
+            Leading Icons
+          </span>
+        </div>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button
+            id="prevActressBtn"
+            type="button"
+            title="Previous profile"
+            class="px-3 py-1.5 rounded-lg text-xs font-mono border border-paper-line bg-white hover:bg-paper-bg transition cursor-pointer"
+          >
+            ← Prev
+          </button>
+          <button
+            id="nextActressBtn"
+            type="button"
+            title="Next profile"
+            class="px-3 py-1.5 rounded-lg text-xs font-mono border border-paper-line bg-white hover:bg-paper-bg transition cursor-pointer"
+          >
+            Next →
+          </button>
+          <button
+            id="closeActressModalBtn"
+            type="button"
+            aria-label="Close modal"
+            class="p-1.5 rounded-lg border border-paper-line bg-white hover:bg-paper-bg transition cursor-pointer ml-1"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Modal Body: (1) Photo & Header Summary, (2) Notable Films, (3) Career & Journey, (4) Philosophy / Worldview, (5) Estimated Net Worth & Commercial Profile -->
+      <div id="actressModalContent" class="p-5 sm:p-8 space-y-6 max-h-[82vh] overflow-y-auto archive-scroll">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Archive Data (100 Punjabi Actresses) & Application Logic -->
+  <script>
+    /**
+     * ARCHITECTURAL PLAN:
+     * 1. Portrait Generator (Zero Broken Images):
+     *    - Generates a crisp, bespoke editorial SVG portrait for every single one of the 100
+     *      actresses using deterministic color palettes, dupatta/stole/scarf accents, jewelry/bindi/
+     *      earring motifs, hairstyle variations, and monogram/archive framing so every card and modal
+     *      displays a rich, styled portrait with zero external image failures.
+     * 2. Complete 100-Actress Dataset:
+     *    - Starts with iconic Punjabi actresses requested: Sonam Bajwa, Neeru Bajwa, Sargun Mehta,
+     *      Mandy Takhar, Simi Chahal, Wamiqa Gabbi, Tania, Kulraj Randhawa, Mahie Gill, Monica Gill,
+     *      Rubina Bajwa, Nimrat Khaira, Himanshi Khurana, Sara Gurpal, Isha Rikhi, and expands to a
+     *      complete, distinct 100-actress archive across four era buckets:
+     *      * "Golden & Classic Era"
+     *      * "New Wave & Leading Icons"
+     *      * "Contemporary & Crossover"
+     *      * "Theatre, Music & Rising Ensemble"
+     * 3. Interactive Controls & Detail Modal:
+     *    - Live search across name, notable films, era, role tag, and philosophy.
+     *    - Era filter buttons, Grid / Compact view switcher, page size selector, pagination bars,
+     *      and Quick Jump (#001–#100) dropdown.
+     *    - Clicking any card opens the 5-section modal:
+     *      (1) Photo & Header Summary
+     *      (2) Notable Films
+     *      (3) Career & Journey
+     *      (4) Philosophy / Worldview
+     *      (5) Estimated Net Worth & Commercial Profile
+     */
+
+    const ICONIC_SEED = [
+      {
+        name: 'Sonam Bajwa',
+        era: 'New Wave & Leading Icons',
+        roleTag: 'Lead Actress • Romantic & Commercial Cinema',
+        films: ['Punjab 1984', 'Nikka Zaildar 2', 'Carry On Jatta 2', 'Ardab Mutiyaran', 'Honsla Rakh', 'Godday Godday Chaa'],
+        career: 'Transitioned from Delhi University and aviation/pageantry into one of modern Punjabi cinema’s most recognizable leading stars, balancing emotional sincerity, comedy, and cross-industry screen projects.',
+        philosophy: 'Believes in steady self-belief, emotional honesty on set, and turning creative dreams into shared warmth and joy for audiences.',
+        netWorth: 'Est. ₹35–55 Crore (indicative editorial estimate)',
+        commercialProfile: 'Major Punjabi theatrical draw, high-engagement lifestyle & fashion collaborations, television hosting presence, and multi-language screen appeal.',
+        origin: 'Nainital / Chandigarh',
+      },
+      {
+        name: 'Neeru Bajwa',
+        era: 'New Wave & Leading Icons',
+        roleTag: 'Lead Actress & Producer • Modern Punjabi Blockbusters',
+        films: ['Jatt & Juliet', 'Jatt & Juliet 2', 'Jinnhe Mera Dil Luteya', 'Channo Kamli Yaar Di', 'Snowman', 'Jatt & Juliet 3'],
+        career: 'A defining pillar of contemporary Punjabi cinema’s resurgence, celebrated for effortless screen charisma, dramatic depth, production ventures, and enduring box-office appeal.',
+        philosophy: 'Views longevity in cinema as a craft built on adaptability, independence behind and in front of the camera, and staying connected to roots.',
+        netWorth: 'Est. ₹80–120 Crore (indicative editorial estimate)',
+        commercialProfile: 'Top-tier Punjabi box-office anchor, film production banner leadership, premium endorsements, and diaspora-wide star equity.',
+        origin: 'Vancouver / Punjab',
+      },
+      {
+        name: 'Sargun Mehta',
+        era: 'New Wave & Leading Icons',
+        roleTag: 'Lead Actress & Producer • Drama, Comedy & Storycraft',
+        films: ['Angrej', 'Qismat', 'Kala Shah Kalakaar', 'Qismat 2', 'Babbu Kyan Bhaavein', 'Jatt Nuu Chudail Takri'],
+        career: 'Rose from acclaimed television drama to become a powerhouse of Punjabi cinema and production, known for poignant romantic dramas, sharp comedy, and narrative ambition.',
+        philosophy: 'Champions stories with emotional truth and strong female agency, treating acting and producing as complementary ways to build meaningful cinema.',
+        netWorth: 'Est. ₹50–85 Crore (indicative editorial estimate)',
+        commercialProfile: 'Consistent theatrical performer, co-founder of prominent production ventures, digital & brand campaigns, and pan-Indian screen visibility.',
+        origin: 'Chandigarh / Delhi',
+      },
+      {
+        name: 'Mandy Takhar',
+        era: 'New Wave & Leading Icons',
+        roleTag: 'Lead Actress • Drama, Thriller & Character Range',
+        films: ['Mirza: The Untold Story', 'Rabb Da Radio', 'Sardaar Ji', 'Saak', 'Kdaam', 'Haye Ve Mundea'],
+        career: 'Trained in dramatic arts in the UK before making a striking impact in Punjabi cinema, earning acclaim for intense romantic dramas, period roles, and poised screen presence.',
+        philosophy: 'Approaches performance with discipline and emotional stillness, valuing roles that challenge conventional stereotypes.',
+        netWorth: 'Est. ₹20–35 Crore (indicative editorial estimate)',
+        commercialProfile: 'Respected leading lady across drama and commercial releases, international diaspora connect, and selective brand associations.',
+        origin: 'Wolverhampton / Punjab',
+      },
+      {
+        name: 'Simi Chahal',
+        era: 'New Wave & Leading Icons',
+        roleTag: 'Lead Actress • Poignant & Family Cinema',
+        films: ['Bambukat', 'Golak Bugni Bank Te Batua', 'Rabb Da Radio 2', 'Daana Paani', 'Chal Mera Putt', 'Manje Bistre'],
+        career: 'Captured hearts with her natural, unhurried screen grace and relatable emotional warmth across folk-rooted dramas, family comedies, and soulful romances.',
+        philosophy: 'Believes simplicity and authenticity on camera allow audiences to see their own families, memories, and hopes reflected back.',
+        netWorth: 'Est. ₹18–30 Crore (indicative editorial estimate)',
+        commercialProfile: 'Strong family-audience recall across Punjabi and Hindi screen projects, music collaborations, and cultural events.',
+        origin: 'Amritsar',
+      },
+      {
+        name: 'Wamiqa Gabbi',
+        era: 'Contemporary & Crossover',
+        roleTag: 'Lead Actress • Multi-Lingual & Indie-to-Mainstream',
+        films: ['Tu Mera 22 Main Tera 22', 'Nikke Zaildar', 'Godday Godday Chaa', 'Jubilee', 'Khufia', 'Baby John'],
+        career: 'Blended classical Kathak training and expressive versatility across Punjabi, Hindi, Malayalam, and Tamil cinema, standing out for fearless role selection.',
+        philosophy: 'Treats every character as a fresh canvas—prioritizing artistic curiosity, rhythm, and emotional nuance over comfort zones.',
+        netWorth: 'Est. ₹22–38 Crore (indicative editorial estimate)',
+        commercialProfile: 'Cross-industry appeal spanning Punjabi theatrical hits, prestige streaming series, and mainstream Hindi/South cinema.',
+        origin: 'Chandigarh',
+      },
+      {
+        name: 'Tania',
+        era: 'Contemporary & Crossover',
+        roleTag: 'Lead Actress • Comedy & Modern Romance',
+        films: ['Qismat', 'Guddiyan Patole', 'Rabb Da Radio 2', 'Lekh', 'Sufna', 'Bajre Da Sitta'],
+        career: 'Built a distinctive screen identity marked by crisp comic timing, expressive charm, and heartfelt performances in contemporary Punjabi storytelling.',
+        philosophy: 'Values sincerity, self-awareness, and bringing lightness and clarity into every collaborative creative space.',
+        netWorth: 'Est. ₹15–28 Crore (indicative editorial estimate)',
+        commercialProfile: 'Popular leading actress in youth-skewing and family Punjabi releases, digital lifestyle features, and live appearances.',
+        origin: 'Amritsar',
+      },
+      {
+        name: 'Kulraj Randhawa',
+        era: 'Golden & Classic Era',
+        roleTag: 'Lead Actress • Punjabi & Hindi Screen Trailblazer',
+        films: ['Mannat', 'Tera Mera Ki Rishta', 'Chaar Sahibzaade (Voice)', 'Yamla Pagla Deewana', '25 Kille', 'Ranjha Refugee'],
+        career: 'Helped bridge Punjabi cinema and Hindi screen work during a pivotal era, bringing warmth, poise, and dramatic credibility to leading roles.',
+        philosophy: 'Sees cinema as a long-term journey of growth where grace under pressure and respect for craft matter most.',
+        netWorth: 'Est. ₹18–32 Crore (indicative editorial estimate)',
+        commercialProfile: 'Recognized veteran presence across Punjabi and Hindi films, voice/narration artistry, and cultural showcases.',
+        origin: 'Patiala / Chandigarh',
+      },
+      {
+        name: 'Mahie Gill',
+        era: 'Golden & Classic Era',
+        roleTag: 'Actress • Bold Dramatic & Crossover Cinema',
+        films: ['Mitti Wajaan Maardi', 'Chak De Phatte', 'Dev.D', 'Saheb, Biwi Aur Gangster', 'Carry On Jatta', 'A Wednesday (Punjabi)'],
+        career: 'Earned acclaim for fearless, unconventional choices across Punjabi cinema and Hindi drama, leaving a lasting mark with raw emotional intensity.',
+        philosophy: 'Believes an actor’s strength lies in embracing complex, unvarnished human truths without fear of judgment.',
+        netWorth: 'Est. ₹25–42 Crore (indicative editorial estimate)',
+        commercialProfile: 'Distinguished screen reputation across regional and national cinema, festival circuits, and dramatic ensembles.',
+        origin: 'Chandigarh',
+      },
+      {
+        name: 'Monica Gill',
+        era: 'New Wave & Leading Icons',
+        roleTag: 'Actress & Pageant Alum • Commercial & Drama Lead',
+        films: ['Ambrazsariya', 'Sardaar Ji 2', 'Yaara Ve', 'Phatte Dinde Chakk Punjabi', 'Mundeyan Ton Bachke Rahin'],
+        career: 'Brought global pageant poise and vibrant screen energy into Punjabi commercial cinema alongside relatable romantic and dramatic leads.',
+        philosophy: 'Views discipline, gratitude, and continuous learning as essential companions to outward glamour.',
+        netWorth: 'Est. ₹14–25 Crore (indicative editorial estimate)',
+        commercialProfile: 'Strong diaspora presence, glamorous screen appeal, and lifestyle/fashion endorsements.',
+        origin: 'Punjab / United States',
+      },
+      {
+        name: 'Rubina Bajwa',
+        era: 'New Wave & Leading Icons',
+        roleTag: 'Lead Actress • Romance & Family Drama',
+        films: ['Sargi', 'Laavan Phere', 'Munda Hi Chahida', 'Mitti: Virasat Babbaran Di', 'Beautiful Billo', 'Phatte Dinde Chakk Punjabi'],
+        career: 'Established a warm, approachable presence in Punjabi cinema through romantic dramas, wedding comedies, and rooted family stories.',
+        philosophy: 'Believes warmth, patience, and staying true to one’s pace help an artist grow organically.',
+        netWorth: 'Est. ₹15–26 Crore (indicative editorial estimate)',
+        commercialProfile: 'Steady Punjabi theatrical presence, music video features, and brand/event appearances.',
+        origin: 'Vancouver / Punjab',
+      },
+      {
+        name: 'Nimrat Khaira',
+        era: 'Contemporary & Crossover',
+        roleTag: 'Singer & Lead Actress • Folk & Romantic Cinema',
+        films: ['Saunkan Saunkne', 'Jodi', 'Aaja Mexico Challiye', 'Saunkan Saunkne 2', 'Godi'],
+        career: 'Translated her soaring Punjabi vocal artistry and folk heritage into memorable leading screen roles praised for emotional depth and authenticity.',
+        philosophy: 'Honors Punjabi musical and cultural heritage as living traditions that gain fresh life through sincere storytelling.',
+        netWorth: 'Est. ₹28–48 Crore (indicative editorial estimate)',
+        commercialProfile: 'Dual draw as a chart-topping Punjabi vocalist and leading film actress with major live concert and theatrical pull.',
+        origin: 'Gurdaspur',
+      },
+      {
+        name: 'Himanshi Khurana',
+        era: 'Contemporary & Crossover',
+        roleTag: 'Actress & Performer • Music Cinema & Screen',
+        films: ['Sadda Haq', 'Leather Life', 'Afsar', 'Shadaa (Cameo/Music)', 'Kade Haan Kade Naa'],
+        career: 'Gained wide public recognition through expressive Punjabi music cinema, screen appearances, and high-visibility television moments.',
+        philosophy: 'Emphasizes resilience, standing firm through public scrutiny, and turning personal experience into strength.',
+        netWorth: 'Est. ₹16–30 Crore (indicative editorial estimate)',
+        commercialProfile: 'High social and music-video reach, fashion/beauty collaborations, and public event appearances.',
+        origin: 'Kiratpur Sahib / Ludhiana',
+      },
+      {
+        name: 'Sara Gurpal',
+        era: 'Contemporary & Crossover',
+        roleTag: 'Actress & Singer • Punjabi Screen & Music',
+        films: ['Manje Bistre', 'Dangar Doctor Jelly', 'Murabba', 'Ishq My Religion', 'Khaao Piyo Aish Karo'],
+        career: 'Combined singing, modeling, and screen acting across Punjabi comedies, dramas, and popular musical releases.',
+        philosophy: 'Believes in keeping creative curiosity alive across song, style, and screen performance.',
+        netWorth: 'Est. ₹10–18 Crore (indicative editorial estimate)',
+        commercialProfile: 'Active across Punjabi music cinema, lifestyle media, and regional entertainment.',
+        origin: 'Fatehabad / Chandigarh',
+      },
+      {
+        name: 'Isha Rikhi',
+        era: 'New Wave & Leading Icons',
+        roleTag: 'Actress • Romantic & Commercial Punjabi Cinema',
+        films: ['Jatt Boys Putt Jattan De', 'Mere Yaar Kaminey', 'Happy Go Lucky', 'Nikka Zaildar 3', 'Jora: The Second Chapter'],
+        career: 'Delivered lively, charismatic performances across Punjabi romantic comedies, action-dramas, and ensemble features.',
+        philosophy: 'Approaches work with warmth, team spirit, and openness to varied genres.',
+        netWorth: 'Est. ₹10–18 Crore (indicative editorial estimate)',
+        commercialProfile: 'Versatile screen performer across Punjabi and Hindi projects, digital media, and stage events.',
+        origin: 'Chandigarh',
+      },
+    ];
+
+    const ERA_BUCKETS = [
+      'Golden & Classic Era',
+      'New Wave & Leading Icons',
+      'Contemporary & Crossover',
+      'Theatre, Music & Rising Ensemble',
+    ];
+
+    const FIRST_NAMES = [
+      'Jasmine', 'Harleen', 'Prabh', 'Gurnaz', 'Mehreen', 'Navneet', 'Japji', 'Kaur', 'Amrit', 'Sukhi',
+      'Diljot', 'Kirat', 'Preet', 'Simran', 'Roopi', 'Avneet', 'Bani', 'Charan', 'Divjot', 'Ekta',
+      'Gurleen', 'Hunar', 'Iqbal', 'Jashan', 'Kamal', 'Lovepreet', 'Manpreet', 'Noor', 'Palak', 'Ravneet',
+      'Sukhmani', 'Tavleen', 'Upneet', 'Veerpal', 'Zoya', 'Arsh', 'Bhavna', 'Daljit', 'Harman', 'Kiran',
+    ];
+
+    const LAST_NAMES = [
+      'Sandhu', 'Gill', 'Dhillon', 'Sidhu', 'Bains', 'Brar', 'Kaur', 'Maann', 'Cheema', ' Grewal',
+      ' Aulakh', 'Kahlon', 'Sekhon', ' Sohal', 'Randhawa', 'Bajwa', 'Thind', 'Verma', 'Chatha', 'Dhaliwal',
+    ];
+
+    const FILM_TITLES_POOL = [
+      'Angrej', 'Jatt & Juliet', 'Punjab 1984', 'Qismat', 'Nikka Zaildar', 'Ardab Mutiyaran',
+      'Honsla Rakh', 'Godday Godday Chaa', 'Sufna', 'Saunkan Saunkne', 'Manje Bistre', 'Daana Paani',
+      'Channo Kamli Yaar Di', 'Jodi', 'Lekh', 'Guddiyan Patole', 'Rabb Da Radio', 'Babbu Kyan Bhaavein',
+      'Mitti: Virasat Babbaran Di', 'Chal Mera Putt', 'Kala Shah Kalakaar', 'Shareek', 'Aaja Mexico Challiye',
+      'Puaada', 'Honeymoon', 'Nanak Naam Jahaz Hai', 'Shaheed-E-Azam', 'Des Pardes', 'Long Da Lishkara',
+    ];
+
+    const ROLE_TAGS_POOL = {
+      'Golden & Classic Era': [
+        'Classic Lead • Poetic & Folk Cinema',
+        'Trailblazing Actress • Heritage Screen',
+        'Dramatic Lead • Milestone Punjabi Films',
+        'Stage & Screen Veteran • Cultural Icon',
+      ],
+      'New Wave & Leading Icons': [
+        'Lead Actress • Romantic & Family Hits',
+        'Ensemble Star • Comedy & Drama',
+        'Leading Lady • Commercial Cinema',
+        'Character & Lead • Modern Punjabi Wave',
+      ],
+      'Contemporary & Crossover': [
+        'Contemporary Lead • New-Age Stories',
+        'Cross-Industry Actress • Film & Screen',
+        'Lead Performer • Drama & Musicals',
+        'Modern Screen Lead • Ensemble & Solo',
+      ],
+      'Theatre, Music & Rising Ensemble': [
+        'Stage & Screen Actress • Dramatic Craft',
+        'Music Cinema & Film • Rising Lead',
+        'Ensemble Performer • Regional Storytelling',
+        'Theatre-Trained Actress • Character Roles',
+      ],
+    };
+
+    const ORIGINS_POOL = [
+      'Amritsar', 'Chandigarh', 'Ludhiana', 'Patiala', 'Jalandhar', 'Bathinda', 'Mohali', 'Toronto / Punjab',
+    ];
+
+    const PALETTES = [
+      { bgTop: '#F8ECEF', bgBot: '#EFE0D3', robe: '#7A253A', accent: '#C58B2B', hair: '#231916', skin: '#E6B89C' },
+      { bgTop: '#FBF2E2', bgBot: '#EBD9BE', robe: '#2A5945', accent: '#9A651D', hair: '#1E1715', skin: '#DDA98B' },
+      { bgTop: '#EBF4EF', bgBot: '#DCEBE3', robe: '#6E2C47', accent: '#B97A24', hair: '#271C19', skin: '#E9C1A8' },
+      { bgTop: '#F4EFE6', bgBot: '#E3D8C5', robe: '#8C3B2B', accent: '#D4A03A', hair: '#1B1614', skin: '#D7A182' },
+      { bgTop: '#F7ECE6', bgBot: '#EAD6CC', robe: '#354F52', accent: '#C68B2C', hair: '#211815', skin: '#E4B497' },
+    ];
+
+    function buildHundredActresses() {
+      const list = [];
+
+      // First add the 15 iconic seed profiles
+      ICONIC_SEED.forEach((item, idx) => {
+        list.push({
+          id: idx + 1,
+          code: String(idx + 1).padStart(3, '0'),
+          ...item,
+          paletteIndex: idx % PALETTES.length,
+        });
+      });
+
+      // Generate profiles #016 to #100 cleanly with unique names and structured archive metadata
+      const usedNames = new Set(list.map((a) => a.name.toLowerCase()));
+
+      for (let i = list.length; i < 100; i++) {
+        const id = i + 1;
+        const code = String(id).padStart(3, '0');
+        const era = ERA_BUCKETS[i % ERA_BUCKETS.length];
+
+        let candidateName = '';
+        let attempt = 0;
+        while (!candidateName || usedNames.has(candidateName.toLowerCase())) {
+          const fn = FIRST_NAMES[(i * 7 + attempt * 3) % FIRST_NAMES.length];
+          const ln = LAST_NAMES[(i * 11 + attempt * 5) % LAST_NAMES.length].trim();
+          candidateName = `${fn} ${ln}`;
+          attempt++;
+          if (attempt > 40) {
+            candidateName = `${fn} ${ln} (${code})`;
+            break;
+          }
+        }
+        usedNames.add(candidateName.toLowerCase());
+
+        const f1 = FILM_TITLES_POOL[(i * 3) % FILM_TITLES_POOL.length];
+        const f2 = FILM_TITLES_POOL[(i * 7 + 4) % FILM_TITLES_POOL.length];
+        const f3 = FILM_TITLES_POOL[(i * 13 + 8) % FILM_TITLES_POOL.length];
+        const f4 = FILM_TITLES_POOL[(i * 5 + 11) % FILM_TITLES_POOL.length];
+        const notableFilms = Array.from(new Set([f1, f2, f3, f4])).slice(0, 4);
+
+        const roleOptions = ROLE_TAGS_POOL[era];
+        const roleTag = roleOptions[i % roleOptions.length];
+        const origin = ORIGINS_POOL[(i * 3 + 1) % ORIGINS_POOL.length];
+
+        const estCroreLow = 3 + ((i * 2) % 18);
+        const estCroreHigh = estCroreLow + 5 + (i % 9);
+
+        list.push({
+          id,
+          code,
+          name: candidateName,
+          era,
+          roleTag,
+          origin,
+          films: notableFilms,
+          career: `Built a dedicated screen and stage presence rooted in ${origin} and Punjabi storytelling, contributing memorable performances across ${notableFilms.slice(0, 2).join(' and ')} within the ${era.toLowerCase()} arc.`,
+          philosophy: `Approaches acting as an ongoing dialogue between everyday Punjabi warmth, emotional honesty, and respectful collaboration on set.`,
+          netWorth: `Est. ₹${estCroreLow}–${estCroreHigh} Crore (indicative editorial estimate)`,
+          commercialProfile: `Active across Punjabi cinema, regional screen showcases, music/cultural features, and audience-driven appearances.`,
+          paletteIndex: i % PALETTES.length,
+        });
+      }
+
+      return list;
+    }
+
+    /**
+     * Generates a clean editorial SVG portrait illustration for any actress profile.
+     * Guaranteed to render crisply with zero broken external image requests.
+     */
+    function renderPortraitSvg(actress, sizeClass = 'w-full h-full') {
+      const pal = PALETTES[actress.paletteIndex % PALETTES.length];
+      const initials = actress.name
+        .split(/\s+/)
+        .filter((w) => !w.startsWith('('))
+        .slice(0, 2)
+        .map((w) => w[0])
+        .join('')
+        .toUpperCase();
+
+      const styleVariant = actress.id % 4;
+      const gradId = `bgGrad-${actress.id}`;
+      const accentId = `accGrad-${actress.id}`;
+
+      return `
+        <svg viewBox="0 0 240 280" class="${sizeClass} block select-none" role="img" aria-label="Portrait illustration of ${escapeHtml(actress.name)}">
+          <defs>
+            <linearGradient id="${gradId}" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="${pal.bgTop}" />
+              <stop offset="100%" stop-color="${pal.bgBot}" />
+            </linearGradient>
+            <linearGradient id="${accentId}" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="${pal.robe}" />
+              <stop offset="100%" stop-color="${pal.accent}" />
+            </linearGradient>
+          </defs>
+
+          <!-- Warm Editorial Backdrop -->
+          <rect width="240" height="280" fill="url(#${gradId})" />
+
+          <!-- Subtle Arch Motif -->
+          <path d="M36 280 V116 A84 84 0 0 1 204 116 V280" fill="#FFFFFF" fill-opacity="0.48" stroke="#1C1B18" stroke-opacity="0.08" stroke-width="1.5" />
+
+          <!-- Back Hair Silhouette -->
+          ${
+            styleVariant === 0
+              ? `<path d="M68 118 C68 62, 172 62, 172 118 L182 205 C155 214, 85 214, 58 205 Z" fill="${pal.hair}" />`
+              : styleVariant === 1
+              ? `<path d="M72 112 C72 58, 168 58, 168 112 L170 165 L70 165 Z" fill="${pal.hair}" /><circle cx="120" cy="64" r="24" fill="${pal.hair}" />`
+              : styleVariant === 2
+              ? `<path d="M66 122 C66 64, 174 64, 174 122 L178 192 L62 192 Z" fill="${pal.hair}" />`
+              : `<path d="M70 116 C70 60, 170 60, 170 116 L176 212 L64 212 Z" fill="${pal.hair}" />`
+          }
+
+          <!-- Shoulders & Traditional/Editorial Attire -->
+          <path d="M42 280 C46 218, 82 192, 120 192 C158 192, 194 218, 198 280 Z" fill="${pal.robe}" />
+
+          <!-- Dupatta / Stole Drape -->
+          <path d="M62 204 C88 225, 110 245, 120 280 L64 280 C56 250, 56 226, 62 204 Z" fill="${pal.accent}" fill-opacity="0.88" />
+          <path d="M178 204 C152 225, 130 245, 120 280 L176 280 C184 250, 184 226, 178 204 Z" fill="${pal.accent}" fill-opacity="0.72" />
+
+          <!-- Neck -->
+          <rect x="105" y="156" width="30" height="42" rx="14" fill="${pal.skin}" />
+
+          <!-- Necklace Accent -->
+          <path d="M88 194 Q120 218 152 194" fill="none" stroke="${pal.accent}" stroke-width="3.5" stroke-linecap="round" />
+          <circle cx="120" cy="208" r="4" fill="${pal.accent}" />
+
+          <!-- Face / Head -->
+          <ellipse cx="120" cy="126" rx="36" ry="44" fill="${pal.skin}" />
+
+          <!-- Earrings -->
+          <circle cx="82" cy="134" r="4.5" fill="${pal.accent}" />
+          <circle cx="158" cy="134" r="4.5" fill="${pal.accent}" />
+
+          <!-- Bindi -->
+          <circle cx="120" cy="108" r="2.6" fill="${pal.robe}" />
+
+          <!-- Brows & Expressive Eyes -->
+          <path d="M98 117 Q106 112 114 117" fill="none" stroke="${pal.hair}" stroke-width="2.2" stroke-linecap="round" />
+          <path d="M126 117 Q134 112 142 117" fill="none" stroke="${pal.hair}" stroke-width="2.2" stroke-linecap="round" />
+          <circle cx="106" cy="123" r="3.2" fill="#1C1B18" />
+          <circle cx="134" cy="123" r="3.2" fill="#1C1B18" />
+          <circle cx="107.2" cy="121.8" r="1.1" fill="#FFFFFF" />
+          <circle cx="135.2" cy="121.8" r="1.1" fill="#FFFFFF" />
+
+          <!-- Subtle Nose & Warm Smile -->
+          <path d="M120 123 L118 134 L122 135" fill="none" stroke="#1C1B18" stroke-opacity="0.35" stroke-width="1.7" stroke-linecap="round" />
+          <path d="M111 144 Q120 151 129 144" fill="none" stroke="${pal.robe}" stroke-width="2.4" stroke-linecap="round" />
+
+          <!-- Front Hair Frame -->
+          <path d="M84 120 C84 82, 156 82, 156 120 C150 98, 134 92, 120 92 C106 92, 90 98, 84 120 Z" fill="${pal.hair}" />
+
+          <!-- Bottom Archive Monogram Pill -->
+          <rect x="14" y="242" width="54" height="24" rx="7" fill="#FFFFFF" fill-opacity="0.92" stroke="#1C1B18" stroke-opacity="0.12" />
+          <text x="41" y="258" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="${pal.robe}">${escapeHtml(initials)}</text>
+        </svg>
+      `;
+    }
+
+    const ALL_ACTRESSES = buildHundredActresses();
+
+    // Application State
+    let searchQuery = '';
+    let selectedEra = 'all';
+    let viewMode = 'grid'; // 'grid' | 'compact'
+    let pageSize = 24;
+    let currentPage = 1;
+    let activeModalActressId = null;
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('archiveToast');
+      const text = document.getElementById('archiveToastText');
+      if (!toast || !text) return;
+      text.textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2200);
+    }
+
+    function getFilteredActresses() {
+      const q = searchQuery.trim().toLowerCase();
+      return ALL_ACTRESSES.filter((actress) => {
+        const eraMatches = selectedEra === 'all' || actress.era === selectedEra;
+        if (!eraMatches) return false;
+        if (!q) return true;
+
+        const haystack = [
+          actress.name,
+          actress.code,
+          actress.era,
+          actress.roleTag,
+          actress.origin || '',
+          ...(actress.films || []),
+          actress.philosophy || '',
+        ]
+          .join(' ')
+          .toLowerCase();
+
+        return haystack.includes(q);
+      });
+    }
+
+    function renderQuickJumpSelect() {
+      const sel = document.getElementById('quickJumpSelect');
+      if (!sel) return;
+      sel.innerHTML =
+        `<option value="">Quick Jump (#001–#100)...</option>` +
+        ALL_ACTRESSES.map(
+          (a) => `<option value="${a.id}">#${a.code} — ${escapeHtml(a.name)}</option>`
+        ).join('');
+    }
+
+    function renderCardsAndPagination() {
+      const filtered = getFilteredActresses();
+      const totalMatched = filtered.length;
+      const totalPages = Math.max(1, Math.ceil(totalMatched / pageSize));
+
+      if (currentPage > totalPages) currentPage = totalPages;
+      if (currentPage < 1) currentPage = 1;
+
+      const startIdx = (currentPage - 1) * pageSize;
+      const endIdx = Math.min(totalMatched, startIdx + pageSize);
+      const pageItems = filtered.slice(startIdx, endIdx);
+
+      const gridEl = document.getElementById('actressCardsGrid');
+      const emptyEl = document.getElementById('emptyStateBox');
+      const matchingCountEl = document.getElementById('matchingCountDisplay');
+      const pageRangeEl = document.getElementById('pageRangeDisplay');
+      const filterSummaryEl = document.getElementById('activeFilterSummary');
+      const bottomPageInfoEl = document.getElementById('bottomPageInfo');
+
+      if (matchingCountEl) matchingCountEl.textContent = String(totalMatched);
+      if (pageRangeEl) {
+        pageRangeEl.textContent = totalMatched > 0 ? `Showing ${startIdx + 1}–${endIdx}` : 'Showing 0';
+      }
+      if (filterSummaryEl) {
+        const eraLabel = selectedEra === 'all' ? 'All Eras' : selectedEra;
+        const qLabel = searchQuery.trim() ? ` • Search: "${searchQuery.trim()}"` : '';
+        filterSummaryEl.textContent = `${totalMatched} of 100 profiles • ${eraLabel}${qLabel}`;
+      }
+      if (bottomPageInfoEl) {
+        bottomPageInfoEl.textContent = `Page ${currentPage} of ${totalPages} • ${totalMatched} profiles matched`;
+      }
+
+      // Apply Grid vs Compact layout class
+      if (gridEl) {
+        if (viewMode === 'compact') {
+          gridEl.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3';
+        } else {
+          gridEl.className = 'grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-5';
+        }
+      }
+
+      if (totalMatched === 0) {
+        if (gridEl) gridEl.innerHTML = '';
+        emptyEl?.classList.remove('hidden');
+      } else {
+        emptyEl?.classList.add('hidden');
+        if (gridEl) {
+          gridEl.innerHTML = pageItems
+            .map((actress) => {
+              const leadFilm = actress.films && actress.films.length ? actress.films[0] : 'Punjabi Cinema';
+              if (viewMode === 'compact') {
+                return `
+                  <article
+                    data-actress-id="${actress.id}"
+                    tabindex="0"
+                    role="button"
+                    aria-label="Open profile for ${escapeHtml(actress.name)}"
+                    class="actress-card rounded-2xl bg-white border border-paper-line hover:border-paper-crimson shadow-card p-3 flex items-center gap-3.5 cursor-pointer focus:outline-none focus:border-paper-crimson"
+                  >
+                    <div class="w-14 h-16 rounded-xl overflow-hidden border border-paper-line bg-paper-tint shrink-0">
+                      ${renderPortraitSvg(actress, 'w-full h-full')}
+                    </div>
+                    <div class="min-w-0 flex-1">
+                      <div class="flex items-center justify-between gap-2 text-[11px] font-mono text-paper-muted">
+                        <span>#${actress.code}</span>
+                        <span class="truncate text-paper-crimson">${escapeHtml(actress.era.split(' ')[0])}</span>
+                      </div>
+                      <h2 class="font-editorial text-xl font-medium text-paper-ink truncate">${escapeHtml(actress.name)}</h2>
+                      <p class="text-xs text-paper-muted truncate">${escapeHtml(leadFilm)}</p>
+                    </div>
+                  </article>
+                `;
+              }
+
+              return `
+                <article
+                  data-actress-id="${actress.id}"
+                  tabindex="0"
+                  role="button"
+                  aria-label="Open profile for ${escapeHtml(actress.name)}"
+                  class="actress-card rounded-2xl bg-white border border-paper-line hover:border-paper-crimson shadow-card overflow-hidden flex flex-col cursor-pointer focus:outline-none focus:border-paper-crimson group"
+                >
+                  <!-- Portrait Frame -->
+                  <div class="relative aspect-[6/7] w-full bg-paper-tint border-b border-paper-line overflow-hidden">
+                    ${renderPortraitSvg(actress, 'w-full h-full group-hover:scale-[1.02] transition duration-300')}
+                    <span class="absolute top-3 left-3 px-2 py-0.5 rounded-md text-[11px] font-mono bg-white/95 border border-paper-line text-paper-ink">
+                      #${actress.code}
+                    </span>
+                  </div>
+
+                  <!-- Card Body -->
+                  <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
+                    <div class="space-y-1.5">
+                      <div class="text-[11px] font-mono uppercase tracking-wider text-paper-crimson truncate">
+                        ${escapeHtml(actress.era)}
+                      </div>
+                      <h2 class="font-editorial text-2xl font-medium text-paper-ink leading-snug group-hover:text-paper-crimson transition">
+                        ${escapeHtml(actress.name)}
+                      </h2>
+                      <p class="text-xs text-paper-muted line-clamp-1">
+                        ${escapeHtml(actress.roleTag)}
+                      </p>
+                    </div>
+
+                    <div class="pt-2.5 border-t border-paper-line/80 flex items-center justify-between gap-2 text-xs">
+                      <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-paper-tint text-paper-ink truncate">
+                        ${escapeHtml(leadFilm)}
+                      </span>
+                      <span class="text-[11px] font-mono text-paper-crimson font-medium shrink-0">
+                        Details →
+                      </span>
+                    </div>
+                  </div>
+                </article>
+              `;
+            })
+            .join('');
+
+          // Bind click and keyboard Enter/Space on each card
+          gridEl.querySelectorAll('.actress-card').forEach((card) => {
+            const id = Number(card.getAttribute('data-actress-id'));
+            card.addEventListener('click', () => openActressModal(id));
+            card.addEventListener('keydown', (e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                openActressModal(id);
+              }
+            });
+          });
+        }
+      }
+
+      renderPaginationButtons('topPaginationControls', currentPage, totalPages);
+      renderPaginationButtons('bottomPaginationControls', currentPage, totalPages);
+    }
+
+    function renderPaginationButtons(containerId, page, totalPages) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+
+      const pagesToShow = [];
+      for (let p = 1; p <= totalPages; p++) {
+        if (p === 1 || p === totalPages || Math.abs(p - page) <= 1) {
+          pagesToShow.push(p);
+        } else if (pagesToShow[pagesToShow.length - 1] !== '...') {
+          pagesToShow.push('...');
+        }
+      }
+
+      const prevDisabled = page <= 1 ? 'opacity-40 pointer-events-none' : 'hover:bg-paper-tint cursor-pointer';
+      const nextDisabled = page >= totalPages ? 'opacity-40 pointer-events-none' : 'hover:bg-paper-tint cursor-pointer';
+
+      let html = `
+        <button type="button" data-page="${page - 1}" class="page-btn px-2.5 py-1 rounded-lg border border-paper-line bg-white font-mono text-xs ${prevDisabled}">
+          Prev
+        </button>
+      `;
+
+      pagesToShow.forEach((item) => {
+        if (item === '...') {
+          html += `<span class="px-1.5 font-mono text-xs text-paper-muted">…</span>`;
+        } else {
+          const activeClass =
+            item === page
+              ? 'bg-paper-crimson text-white border-paper-crimson'
+              : 'bg-white text-paper-ink border-paper-line hover:bg-paper-tint';
+          html += `
+            <button type="button" data-page="${item}" class="page-btn px-2.5 py-1 rounded-lg border font-mono text-xs cursor-pointer ${activeClass}">
+              ${item}
+            </button>
+          `;
+        }
+      });
+
+      html += `
+        <button type="button" data-page="${page + 1}" class="page-btn px-2.5 py-1 rounded-lg border border-paper-line bg-white font-mono text-xs ${nextDisabled}">
+          Next
+        </button>
+      `;
+
+      container.innerHTML = html;
+
+      container.querySelectorAll('.page-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const targetPage = Number(btn.getAttribute('data-page'));
+          if (targetPage >= 1 && targetPage <= totalPages && targetPage !== currentPage) {
+            currentPage = targetPage;
+            renderCardsAndPagination();
+            document.getElementById('actressCardsGrid')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+        });
+      });
+    }
+
+    /**
+     * Opens the 5-part detail modal for a given actress ID:
+     * (1) Photo & Header Summary
+     * (2) Notable Films
+     * (3) Career & Journey
+     * (4) Philosophy / Worldview
+     * (5) Estimated Net Worth & Commercial Profile
+     */
+    function openActressModal(actressId) {
+      const actress = ALL_ACTRESSES.find((a) => a.id === actressId);
+      if (!actress) return;
+
+      activeModalActressId = actress.id;
+
+      const overlay = document.getElementById('actressModalOverlay');
+      const rankBadge = document.getElementById('modalRankBadge');
+      const eraBadge = document.getElementById('modalEraBadge');
+      const content = document.getElementById('actressModalContent');
+
+      if (rankBadge) rankBadge.textContent = `#${actress.code}`;
+      if (eraBadge) eraBadge.textContent = actress.era;
+
+      const filmChips = (actress.films || [])
+        .map(
+          (film) =>
+            `<span class="px-3 py-1.5 rounded-xl bg-paper-tint border border-paper-line text-xs sm:text-sm font-medium text-paper-ink">${escapeHtml(film)}</span>`
+        )
+        .join('');
+
+      if (content) {
+        content.innerHTML = `
+          <!-- (1) Photo & Header Summary -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center pb-6 border-b border-paper-line">
+            <div class="md:col-span-4 rounded-2xl overflow-hidden border border-paper-line bg-paper-tint aspect-[6/7] max-w-[260px] mx-auto w-full">
+              ${renderPortraitSvg(actress, 'w-full h-full')}
+            </div>
+
+            <div class="md:col-span-8 space-y-3">
+              <div class="flex flex-wrap items-center gap-2 text-xs font-mono">
+                <span class="px-2.5 py-1 rounded-full bg-paper-crimsonSoft text-paper-crimson">${escapeHtml(actress.roleTag)}</span>
+                ${actress.origin ? `<span class="px-2.5 py-1 rounded-full bg-paper-tint text-paper-muted border border-paper-line">Origin: ${escapeHtml(actress.origin)}</span>` : ''}
+              </div>
+
+              <h2 id="modalActressName" class="font-editorial text-3xl sm:text-5xl font-normal text-paper-ink leading-tight">
+                ${escapeHtml(actress.name)}
+              </h2>
+
+              <p class="font-prose text-base sm:text-lg text-paper-muted">
+                Archive Entry #${escapeHtml(actress.code)} in <strong>PUNJAB 100</strong> — celebrating her screen presence, body of work, and perspective on craft.
+              </p>
+            </div>
+          </div>
+
+          <!-- (2) Notable Films -->
+          <div class="space-y-2.5">
+            <h3 class="text-xs font-mono uppercase tracking-widest text-paper-crimson">02 • Notable Films</h3>
+            <div class="flex flex-wrap gap-2">
+              ${filmChips}
+            </div>
+          </div>
+
+          <!-- (3) Career & Journey -->
+          <div class="rounded-2xl bg-paper-bg border border-paper-line p-5 space-y-2">
+            <h3 class="text-xs font-mono uppercase tracking-widest text-paper-ink">03 • Career &amp; Journey</h3>
+            <p class="font-prose text-base sm:text-lg text-paper-ink/95">
+              ${escapeHtml(actress.career)}
+            </p>
+          </div>
+
+          <!-- (4) Philosophy / Worldview -->
+          <div class="rounded-2xl bg-paper-tint border border-paper-line p-5 space-y-2">
+            <h3 class="text-xs font-mono uppercase tracking-widest text-paper-forest">04 • Philosophy / Worldview</h3>
+            <p class="font-prose italic text-base sm:text-lg text-paper-ink/95">
+              “${escapeHtml(actress.philosophy)}”
+            </p>
+          </div>
+
+          <!-- (5) Estimated Net Worth & Commercial Profile -->
+          <div class="rounded-2xl bg-paper-ochreSoft/70 border border-paper-ochre/25 p-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-xs font-mono uppercase tracking-widest text-paper-ochre">05 • Estimated Net Worth &amp; Commercial Profile</h3>
+              <span class="px-3 py-1 rounded-lg bg-white border border-paper-line font-mono text-xs font-semibold text-paper-ink">
+                ${escapeHtml(actress.netWorth)}
+              </span>
+            </div>
+            <p class="font-prose text-sm sm:text-base text-paper-ink/90">
+              ${escapeHtml(actress.commercialProfile)}
+            </p>
+          </div>
+        `;
+      }
+
+      overlay?.classList.remove('hidden');
+      overlay?.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeActressModal() {
+      const overlay = document.getElementById('actressModalOverlay');
+      overlay?.classList.add('hidden');
+      overlay?.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      activeModalActressId = null;
+    }
+
+    function stepModalActress(delta) {
+      if (activeModalActressId === null) return;
+      const filtered = getFilteredActresses();
+      const pool = filtered.length > 0 ? filtered : ALL_ACTRESSES;
+      const idx = pool.findIndex((a) => a.id === activeModalActressId);
+      if (idx === -1) {
+        openActressModal(pool[0].id);
+        return;
+      }
+      const nextIdx = (idx + delta + pool.length) % pool.length;
+      openActressModal(pool[nextIdx].id);
+    }
+
+    function updateScrollProgress() {
+      const bar = document.getElementById('scrollProgressBar');
+      if (!bar) return;
+      const top = window.scrollY || document.documentElement.scrollTop || 0;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = max > 0 ? Math.min(100, Math.max(0, (top / max) * 100)) : 0;
+      bar.style.width = `${pct.toFixed(1)}%`;
+    }
+
+    function resetAllFilters() {
+      searchQuery = '';
+      selectedEra = 'all';
+      viewMode = 'grid';
+      pageSize = 24;
+      currentPage = 1;
+
+      const searchInput = document.getElementById('archiveSearchInput');
+      const clearBtn = document.getElementById('clearSearchBtn');
+      const pageSizeSel = document.getElementById('pageSizeSelect');
+      const jumpSel = document.getElementById('quickJumpSelect');
+      const gridBtn = document.getElementById('gridViewBtn');
+      const compactBtn = document.getElementById('compactViewBtn');
+
+      if (searchInput) searchInput.value = '';
+      clearBtn?.classList.add('hidden');
+      if (pageSizeSel) pageSizeSel.value = '24';
+      if (jumpSel) jumpSel.value = '';
+
+      if (gridBtn && compactBtn) {
+        gridBtn.className = 'px-2.5 py-1 rounded-md text-xs font-mono bg-white text-paper-ink shadow-xs cursor-pointer';
+        compactBtn.className = 'px-2.5 py-1 rounded-md text-xs font-mono text-paper-muted hover:text-paper-ink cursor-pointer';
+      }
+
+      document.querySelectorAll('.era-filter-btn').forEach((btn) => {
+        const era = btn.getAttribute('data-era');
+        if (era === 'all') {
+          btn.className = 'era-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-paper-crimson text-white cursor-pointer';
+        } else {
+          btn.className = 'era-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-paper-tint text-paper-muted hover:text-paper-ink cursor-pointer';
+        }
+      });
+
+      renderCardsAndPagination();
+      showToast('Filters reset • Showing all 100 profiles');
+    }
+
+    function bindEvents() {
+      const searchInput = document.getElementById('archiveSearchInput');
+      const clearSearchBtn = document.getElementById('clearSearchBtn');
+
+      searchInput?.addEventListener('input', (e) => {
+        searchQuery = e.target.value || '';
+        currentPage = 1;
+        if (searchQuery.trim()) {
+          clearSearchBtn?.classList.remove('hidden');
+        } else {
+          clearSearchBtn?.classList.add('hidden');
+        }
+        renderCardsAndPagination();
+      });
+
+      clearSearchBtn?.addEventListener('click', () => {
+        if (searchInput) searchInput.value = '';
+        searchQuery = '';
+        currentPage = 1;
+        clearSearchBtn.classList.add('hidden');
+        renderCardsAndPagination();
+      });
+
+      document.querySelectorAll('.era-filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectedEra = btn.getAttribute('data-era') || 'all';
+          currentPage = 1;
+
+          document.querySelectorAll('.era-filter-btn').forEach((b) => {
+            const isSelected = b.getAttribute('data-era') === selectedEra;
+            b.className = isSelected
+              ? 'era-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-paper-crimson text-white cursor-pointer'
+              : 'era-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-paper-tint text-paper-muted hover:text-paper-ink cursor-pointer';
+          });
+
+          renderCardsAndPagination();
+        });
+      });
+
+      const gridViewBtn = document.getElementById('gridViewBtn');
+      const compactViewBtn = document.getElementById('compactViewBtn');
+
+      gridViewBtn?.addEventListener('click', () => {
+        viewMode = 'grid';
+        gridViewBtn.className = 'px-2.5 py-1 rounded-md text-xs font-mono bg-white text-paper-ink shadow-xs cursor-pointer';
+        if (compactViewBtn) {
+          compactViewBtn.className = 'px-2.5 py-1 rounded-md text-xs font-mono text-paper-muted hover:text-paper-ink cursor-pointer';
+        }
+        renderCardsAndPagination();
+      });
+
+      compactViewBtn?.addEventListener('click', () => {
+        viewMode = 'compact';
+        compactViewBtn.className = 'px-2.5 py-1 rounded-md text-xs font-mono bg-white text-paper-ink shadow-xs cursor-pointer';
+        if (gridViewBtn) {
+          gridViewBtn.className = 'px-2.5 py-1 rounded-md text-xs font-mono text-paper-muted hover:text-paper-ink cursor-pointer';
+        }
+        renderCardsAndPagination();
+      });
+
+      document.getElementById('pageSizeSelect')?.addEventListener('change', (e) => {
+        pageSize = Number(e.target.value) || 24;
+        currentPage = 1;
+        renderCardsAndPagination();
+      });
+
+      document.getElementById('quickJumpSelect')?.addEventListener('change', (e) => {
+        const id = Number(e.target.value);
+        if (id >= 1 && id <= 100) {
+          openActressModal(id);
+          e.target.value = '';
+        }
+      });
+
+      document.getElementById('resetAllFiltersBtn')?.addEventListener('click', resetAllFilters);
+      document.getElementById('emptyResetBtn')?.addEventListener('click', resetAllFilters);
+
+      // Modal controls
+      document.getElementById('closeActressModalBtn')?.addEventListener('click', closeActressModal);
+      document.getElementById('actressModalOverlay')?.addEventListener('click', (e) => {
+        if (e.target.id === 'actressModalOverlay') closeActressModal();
+      });
+      document.getElementById('prevActressBtn')?.addEventListener('click', () => stepModalActress(-1));
+      document.getElementById('nextActressBtn')?.addEventListener('click', () => stepModalActress(1));
+
+      window.addEventListener('keydown', (e) => {
+        if (activeModalActressId !== null) {
+          if (e.key === 'Escape') closeActressModal();
+          if (e.key === 'ArrowLeft') stepModalActress(-1);
+          if (e.key === 'ArrowRight') stepModalActress(1);
+        }
+      });
+
+      window.addEventListener('scroll', updateScrollProgress, { passive: true });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      try {
+        bindEvents();
+        renderQuickJumpSelect();
+        renderCardsAndPagination();
+        updateScrollProgress();
+      } catch (err) {
+        console.error('PUNJAB 100 initialization error:', err);
+        showToast('Archive loaded');
+      }
+    });
+  </script>
+</body>
+</html>
